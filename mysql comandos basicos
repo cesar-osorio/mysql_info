@@ -1,0 +1,171 @@
+https://ejecutortecnico.github.io/
+--------------------------------------------------
+Crear base de datos
+
+create database tienda
+--------------------------------
+15/11/2025
+---------------------------
+Crear tabla
+
+create table productos(
+id int primary key auto_increment,
+nombre varchar(100) not null,
+descripcion varchar(200),
+precio decimal(10,2) not null,
+stock int not null
+);
+------------------------------
+
+Llenar campos de tabla
+
+insert into productos (nombre,descripcion,precio,stock)
+values("pantalon", "pantalon para hombre", 130000.00, 5)
+-------------------------------------------------
+
+Seleccionar base de datos para trabajar
+
+use database tienda
+-----------------------------------------------------
+Saber cuales de bases de datos tengo
+
+show databases
+--------------------------------------------
+Mostrar tablas de la base de datos
+
+show tables
+-------------------------------------------
+
+Conocer los campos de una tabla
+
+describe nombre_tabla
+-------------------------------------
+
+Borrar Datos
+
+-- Eliminar un cliente específico
+DELETE FROM clientes WHERE id = 5;
+
+-- Vaciar la tabla por completo (no recomendado)
+DELETE FROM clientes; -- ¡peligroso!
+-------------------------------------------------
+
+Agregar Datos
+
+-- Insertar un registro completo
+INSERT INTO clientes (nombre, email)
+VALUES ('Ana Torres', 'ana@example.com');
+
+-- Insertar múltiples filas
+INSERT INTO productos (nombre, precio, stock)
+VALUES ('Café', 2.50, 100),
+       ('Té verde', 1.80, 50);
+---------------------------------------------------
+
+Consultas Basicas
+
+-- Consultar todas las filas
+SELECT * FROM productos;
+
+-- Selección de columnas
+SELECT nombre, precio FROM productos;
+
+-- Condiciones
+SELECT * FROM productos WHERE precio >= 2.00;
+--------------------------------------------------
+
+Actualizar o modificar datos
+
+-- Cambiar el email de un cliente
+UPDATE clientes
+SET email = 'nuevo_correo@example.com'
+WHERE id = 3;
+
+-- Aumentar el stock de todos los productos
+UPDATE productos
+SET stock = stock + 10;
+----------------------------------------------------
+
+Borrar datos
+
+-- Eliminar un cliente específico
+DELETE FROM clientes WHERE id = 5;
+
+-- Vaciar la tabla por completo (no recomendado)
+DELETE FROM clientes; -- ¡peligroso!
+--------------------------------------------------------
+
+Filtrar datos
+
+-- Productos más caros
+SELECT nombre, precio
+FROM productos
+ORDER BY precio DESC
+LIMIT 5;
+
+-- Primeros clientes en orden alfabético
+SELECT nombre FROM clientes
+ORDER BY nombre ASC
+LIMIT 10;
+
+select * from productos  where stock > 5 order by precio asc;
+--------------------------------------------------
+
+Funciones Agregadas
+
+-- Número total de clientes
+SELECT COUNT(*) FROM clientes;
+
+-- Precio promedio de productos
+SELECT AVG(precio) FROM productos;
+
+-- Máximo y mínimo
+SELECT MAX(precio), MIN(precio) FROM productos;
+
+-----Total del valor del Inventario -----------------
+select sum(stock) as total_unidades,
+sum(precio*stock) as valor_inventario from productos;
+-----------------------------------------------
+
+Filtros con LIKE e IN
+
+-- Nombres que empiezan por 'A'
+SELECT * FROM clientes
+WHERE nombre LIKE 'A%';
+
+-- Productos con ciertos IDs
+SELECT * FROM productos
+WHERE id IN (1, 3, 5);
+
+----Filtra los contenidos que tengan las letras "al"
+select * from productos where nombre like'%al%'
+-------------------------------------------
+18/11/2025 Relaciones
+--------------------------------------------
+create table cursos(
+	id int primary key auto_increment,
+    nombre varchar(100),
+    fecha_inicio date,
+    aula varchar(100),
+    codigo_curso int
+);
+
+create table curso_usuario(
+curso_id int,
+usuario_id int,
+primary key (curso_id, usuario_id)
+);
+-------------------------------
+unir dos tablas
+
+select * from pedidos p
+inner join usuarios u
+on u.id = p.id_usuario
+where u.id=4;
+-----------------------
+select u.id, u.nombre, u.apellido, c.nombre as curso, c.codigo_curso
+from usuarios u
+inner join curso_usuario cu
+on cu.usuario_id = u.id
+inner join cursos c
+on c.id=cu.curso_id
